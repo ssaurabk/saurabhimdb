@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .movie-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .movie-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .movie-year {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .movie-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .star {
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+
+        .star.empty {
+            color: #ddd;
+        }
+
+        .rating-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .rating-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .user-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .rating-input {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .rating-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .actors-list {
+            margin-top: 15px;
+        }
+
+        .actors-title {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .actor-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 2px 5px 2px 0;
+        }
+
+        .no-actors {
+            color: #999;
+            font-style: italic;
+        }
+
+        .movie-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 1px solid #f5c6cb;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 1px solid #c3e6cb;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .actor-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .actor-input-group input {
+            flex: 1;
+        }
+
+        .actor-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background: #f9f9f9;
+        }
+
+        .actor-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .actor-item:last-child {
+            border-bottom: none;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .auth-section {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .user-info {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .user-info span {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .main-content {
+            display: none;
+        }
+
+        .main-content.authenticated {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                grid-template-columns: 1fr;
+            }
+            
+            .movie-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .movie-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 Movie Management System</h1>
+            <p>Manage your movie collection with actors and advanced filtering</p>
+            <div class="auth-section" id="authSection">
+                <button class="btn" onclick="showLoginForm()">Login</button>
+                <button class="btn btn-secondary" onclick="showRegisterForm()">Register</button>
+            </div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span>Welcome, <span id="userName"></span>!</span>
+                <button class="btn btn-danger" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Statistics -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalMovies">0</div>
+                    <div class="stat-label">Total Movies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalActors">0</div>
+                    <div class="stat-label">Total Actors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgActorsPerMovie">0</div>
+                    <div class="stat-label">Avg Actors/Movie</div>
+                </div>
+            </div>
+
+            <!-- Add Movie Section -->
+            <div class="section">
+                <h2>➕ Add New Movie</h2>
+                <form id="movieForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="movieTitle">Movie Title *</label>
+                            <input type="text" id="movieTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="movieYear">Release Year *</label>
+                            <input type="number" id="movieYear" min="1900" max="2030" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Add Movie</button>
+                </form>
+            </div>
+
+            <!-- Add Actor Section -->
+            <div class="section">
+                <h2>👤 Add New Actor</h2>
+                <form id="actorForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="actorName">Actor Name *</label>
+                            <input type="text" id="actorName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="actorBirthYear">Birth Year *</label>
+                            <input type="number" id="actorBirthYear" min="1900" max="2030" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Add Actor</button>
+                </form>
+            </div>
+
+            <!-- Assign Actors to Movies -->
+            <div class="section">
+                <h2>🎭 Assign Actors to Movies</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="assignMovie">Select Movie</label>
+                        <select id="assignMovie">
+                            <option value="">Choose a movie...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignActor">Select Actor</label>
+                        <select id="assignActor">
+                            <option value="">Choose an actor...</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" class="btn" onclick="assignActorToMovie()">Assign Actor to Movie</button>
+                <button type="button" class="btn btn-danger" onclick="removeActorFromMovie()">Remove Actor from Movie</button>
+            </div>
+
+            <!-- Filters -->
+            <div class="section">
+                <h2>🔍 Filter Movies</h2>
+                <div class="filters">
+                    <div class="form-group">
+                        <label for="filterTitle">Search by Title</label>
+                        <input type="text" id="filterTitle" placeholder="Enter movie title...">
+                    </div>
+                    <div class="form-group">
+                        <label for="filterYear">Filter by Year</label>
+                        <input type="number" id="filterYear" placeholder="Enter year...">
+                    </div>
+                    <div class="form-group">
+                        <label for="filterActor">Filter by Actor</label>
+                        <input type="text" id="filterActor" placeholder="Enter actor name...">
+                    </div>
+                    <div class="form-group">
+                        <label for="filterAllActors">Filter by All Actors</label>
+                        <input type="text" id="filterAllActors" placeholder="Enter actor names (comma separated)...">
+                    </div>
+                </div>
+                <button type="button" class="btn" onclick="applyFilters()">Apply Filters</button>
+                <button type="button" class="btn btn-secondary" onclick="clearFilters()">Clear Filters</button>
+            </div>
+
+            <!-- Movies Display -->
+            <div class="section">
+                <h2>🎬 Movies</h2>
+                <div id="loading" class="loading" style="display: none;">
+                    Loading movies...
+                </div>
+                <div id="moviesContainer" class="movie-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actor Management Modal -->
+    <div id="actorModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeActorModal()">&times;</span>
+            <h2>Manage Actors for: <span id="modalMovieTitle"></span></h2>
+            <div class="form-group">
+                <label>Add Actor to Movie:</label>
+                <div class="actor-input-group">
+                    <select id="modalActorSelect">
+                        <option value="">Choose an actor...</option>
+                    </select>
+                    <button type="button" class="btn btn-small" onclick="addActorToMovieFromModal()">Add</button>
+                </div>
+            </div>
+            <div class="actor-list" id="modalActorList"></div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email *</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password *</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <h2>Register</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Full Name *</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email *</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerDob">Date of Birth *</label>
+                    <input type="date" id="registerDob" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password *</label>
+                    <input type="password" id="registerPassword" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password *</label>
+                    <input type="password" id="confirmPassword" required minlength="6">
+                </div>
+                <button type="submit" class="btn">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const BASE_PATH = '/saurabhimdb';
+        const API_BASE = `${BASE_PATH}/api/movies`;
+        const USER_API_BASE = `${BASE_PATH}/api/users`;
+        const RATING_API_BASE = `${BASE_PATH}/api/ratings`;
+        let movies = [];
+        let actors = [];
+        let currentMovieId = null;
+        let currentUser = null;
+        let userRatings = new Map(); // Store user ratings for each movie
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            document.getElementById('movieForm').addEventListener('submit', handleMovieSubmit);
+            document.getElementById('actorForm').addEventListener('submit', handleActorSubmit);
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            
+            // Real-time filtering
+            document.getElementById('filterTitle').addEventListener('input', applyFilters);
+            document.getElementById('filterYear').addEventListener('input', applyFilters);
+            document.getElementById('filterActor').addEventListener('input', applyFilters);
+            document.getElementById('filterAllActors').addEventListener('input', applyFilters);
+        }
+
+        // Authentication Functions
+        function checkAuthStatus() {
+            const user = localStorage.getItem('currentUser');
+            if (user) {
+                currentUser = JSON.parse(user);
+                showAuthenticatedUI();
+                loadMovies();
+                loadActors();
+            } else {
+                showUnauthenticatedUI();
+            }
+        }
+
+        function showAuthenticatedUI() {
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('userInfo').style.display = 'flex';
+            document.getElementById('userName').textContent = currentUser.name;
+            document.querySelector('.main-content').classList.add('authenticated');
+        }
+
+        function showUnauthenticatedUI() {
+            document.getElementById('authSection').style.display = 'flex';
+            document.getElementById('userInfo').style.display = 'none';
+            document.querySelector('.main-content').classList.remove('authenticated');
+        }
+
+        function showLoginForm() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('loginForm').reset();
+        }
+
+        function showRegisterForm() {
+            document.getElementById('registerModal').style.display = 'block';
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').style.display = 'none';
+            document.getElementById('registerForm').reset();
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                // First verify the password
+                const verifyResponse = await fetch(`${USER_API_BASE}/v1/verify-password?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`);
+                
+                if (!verifyResponse.ok) {
+                    throw new Error('Invalid credentials');
+                }
+
+                const isValid = await verifyResponse.json();
+                if (!isValid) {
+                    throw new Error('Invalid credentials');
+                }
+
+                // Get user details
+                const userResponse = await fetch(`${USER_API_BASE}/v1/email/${encodeURIComponent(email)}`);
+                if (!userResponse.ok) {
+                    throw new Error('Failed to get user details');
+                }
+
+                currentUser = await userResponse.json();
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                showAuthenticatedUI();
+                closeLoginModal();
+                showSuccess('Login successful!');
+                loadMovies();
+                loadActors();
+            } catch (error) {
+                showError('Login failed: ' + error.message);
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const dob = document.getElementById('registerDob').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                showError('Passwords do not match');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${USER_API_BASE}/v1`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        dob: dob,
+                        plainPassword: password
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(errorText || 'Registration failed');
+                }
+
+                const newUser = await response.json();
+                currentUser = newUser;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                showAuthenticatedUI();
+                closeRegisterModal();
+                showSuccess('Registration successful!');
+                loadMovies();
+                loadActors();
+            } catch (error) {
+                showError('Registration failed: ' + error.message);
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showUnauthenticatedUI();
+            showSuccess('Logged out successfully!');
+        }
+
+        // Rating Functions
+        function renderMovieRating(movie) {
+            if (!movie.averageRating) {
+                return '<span class="rating-value">No ratings yet</span>';
+            }
+            
+            const rating = movie.averageRating;
+            const stars = Math.round(rating);
+            const starHtml = '★'.repeat(stars) + '☆'.repeat(10 - stars);
+            
+            return `
+                <div class="rating-stars">${starHtml}</div>
+                <span class="rating-value">${rating.toFixed(1)}</span>
+                <span class="rating-count">(${movie.ratingCount || 0} ratings)</span>
+            `;
+        }
+
+        async function rateMovie(movieId) {
+            if (!currentUser) {
+                showError('Please login to rate movies');
+                return;
+            }
+
+            const ratingInput = document.getElementById(`rating-${movieId}`);
+            const rating = parseInt(ratingInput.value);
+
+            if (!rating || rating < 1 || rating > 10) {
+                showError('Please enter a rating between 1 and 10');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${RATING_API_BASE}/v1/users/${currentUser.id}/movies/${movieId}?rating=${rating}`, {
+                    method: 'POST'
+                });
+
+                if (!response.ok) throw new Error('Failed to rate movie');
+                
+                // Update local rating
+                userRatings.set(movieId, rating);
+                
+                // Reload movies to update average ratings
+                await loadMovies();
+                showSuccess('Rating saved successfully!');
+            } catch (error) {
+                showError('Failed to rate movie: ' + error.message);
+            }
+        }
+
+        async function removeRating(movieId) {
+            if (!currentUser) {
+                showError('Please login to manage ratings');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${RATING_API_BASE}/v1/users/${currentUser.id}/movies/${movieId}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) throw new Error('Failed to remove rating');
+                
+                // Update local rating
+                userRatings.delete(movieId);
+                
+                // Reload movies to update average ratings
+                await loadMovies();
+                showSuccess('Rating removed successfully!');
+            } catch (error) {
+                showError('Failed to remove rating: ' + error.message);
+            }
+        }
+
+        async function loadMovies() {
+            try {
+                showLoading(true);
+                const response = await fetch(`${API_BASE}/v1/search`);
+                if (!response.ok) throw new Error('Failed to load movies');
+                movies = await response.json();
+                
+                // Load user ratings if user is logged in
+                if (currentUser) {
+                    await loadUserRatings();
+                }
+                
+                // Load rating statistics for all movies
+                await loadMovieRatingStats();
+                
+                displayMovies(movies);
+                updateStats();
+                populateMovieSelects();
+            } catch (error) {
+                showError('Failed to load movies: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        async function loadUserRatings() {
+            if (!currentUser) return;
+            
+            try {
+                const response = await fetch(`${RATING_API_BASE}/v1/users/${currentUser.id}`);
+                if (response.ok) {
+                    const ratings = await response.json();
+                    userRatings.clear();
+                    ratings.forEach(rating => {
+                        userRatings.set(rating.movie.id, rating.rating);
+                    });
+                }
+            } catch (error) {
+                console.warn('Failed to load user ratings:', error.message);
+            }
+        }
+
+        async function loadMovieRatingStats() {
+            try {
+                // Load rating statistics for all movies
+                for (let movie of movies) {
+                    const response = await fetch(`${RATING_API_BASE}/v1/movies/${movie.id}/statistics`);
+                    if (response.ok) {
+                        const stats = await response.json();
+                        movie.ratingCount = stats.totalRatings;
+                    }
+                }
+            } catch (error) {
+                console.warn('Failed to load rating statistics:', error.message);
+            }
+        }
+
+        async function loadActors() {
+            try {
+                const response = await fetch(`${BASE_PATH}/api/actors/v1`);
+                if (!response.ok) throw new Error('Failed to load actors');
+                actors = await response.json();
+                populateActorSelects();
+            } catch (error) {
+                console.warn('Failed to load actors:', error.message);
+                // If actors endpoint doesn't exist, we'll work with what we have
+            }
+        }
+
+        async function handleMovieSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('movieTitle').value;
+            const year = parseInt(document.getElementById('movieYear').value);
+
+            try {
+                const response = await fetch(`${API_BASE}/v1`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ title, releaseYear: year })
+                });
+
+                if (!response.ok) throw new Error('Failed to create movie');
+                
+                const newMovie = await response.json();
+                movies.push(newMovie);
+                displayMovies(movies);
+                updateStats();
+                populateMovieSelects();
+                showSuccess('Movie added successfully!');
+                document.getElementById('movieForm').reset();
+            } catch (error) {
+                showError('Failed to add movie: ' + error.message);
+            }
+        }
+
+        async function handleActorSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('actorName').value;
+            const birthYear = parseInt(document.getElementById('actorBirthYear').value);
+
+            try {
+                const response = await fetch(`${BASE_PATH}/api/actors/v1`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ name, birthYear })
+                });
+
+                if (!response.ok) throw new Error('Failed to create actor');
+                
+                const newActor = await response.json();
+                actors.push(newActor);
+                populateActorSelects();
+                showSuccess('Actor added successfully!');
+                document.getElementById('actorForm').reset();
+            } catch (error) {
+                showError('Failed to add actor: ' + error.message);
+            }
+        }
+
+        async function assignActorToMovie() {
+            const movieId = document.getElementById('assignMovie').value;
+            const actorId = document.getElementById('assignActor').value;
+
+            if (!movieId || !actorId) {
+                showError('Please select both movie and actor');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/v1/${movieId}/actors/${actorId}`, {
+                    method: 'POST'
+                });
+
+                if (!response.ok) throw new Error('Failed to assign actor');
+                
+                showSuccess('Actor assigned to movie successfully!');
+                loadMovies(); // Reload to show updated data
+            } catch (error) {
+                showError('Failed to assign actor: ' + error.message);
+            }
+        }
+
+        async function removeActorFromMovie() {
+            const movieId = document.getElementById('assignMovie').value;
+            const actorId = document.getElementById('assignActor').value;
+
+            if (!movieId || !actorId) {
+                showError('Please select both movie and actor');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/v1/${movieId}/actors/${actorId}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) throw new Error('Failed to remove actor');
+                
+                showSuccess('Actor removed from movie successfully!');
+                loadMovies(); // Reload to show updated data
+            } catch (error) {
+                showError('Failed to remove actor: ' + error.message);
+            }
+        }
+
+        function displayMovies(moviesToShow) {
+            const container = document.getElementById('moviesContainer');
+            
+            if (moviesToShow.length === 0) {
+                container.innerHTML = '<div class="loading">No movies found</div>';
+                return;
+            }
+
+            container.innerHTML = moviesToShow.map(movie => `
+                <div class="movie-card">
+                    <div class="movie-title">${movie.title}</div>
+                    <div class="movie-year">${movie.releaseYear}</div>
+                    <div class="movie-rating">
+                        ${renderMovieRating(movie)}
+                    </div>
+                    <div class="actors-list">
+                        <div class="actors-title">Actors:</div>
+                        ${movie.actors && movie.actors.length > 0 
+                            ? movie.actors.map(actor => `<span class="actor-tag">${actor.name}</span>`).join('')
+                            : '<span class="no-actors">No actors assigned</span>'
+                        }
+                    </div>
+                    ${currentUser ? `
+                    <div class="user-rating">
+                        <label>Your Rating:</label>
+                        <input type="number" class="rating-input" id="rating-${movie.id}" 
+                               min="1" max="10" value="${userRatings.get(movie.id) || ''}" 
+                               placeholder="Rate 1-10">
+                        <div class="rating-buttons">
+                            <button class="btn btn-small" onclick="rateMovie(${movie.id})">
+                                ${userRatings.has(movie.id) ? 'Update' : 'Rate'}
+                            </button>
+                            ${userRatings.has(movie.id) ? `
+                            <button class="btn btn-small btn-danger" onclick="removeRating(${movie.id})">
+                                Remove
+                            </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                    ` : ''}
+                    <div class="movie-actions">
+                        <button class="btn btn-small" onclick="openActorModal(${movie.id}, '${movie.title}')">
+                            Manage Actors
+                        </button>
+                        <button class="btn btn-small btn-danger" onclick="deleteMovie(${movie.id})">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function applyFilters() {
+            const titleFilter = document.getElementById('filterTitle').value.toLowerCase();
+            const yearFilter = document.getElementById('filterYear').value;
+            const actorFilter = document.getElementById('filterActor').value.toLowerCase();
+            const allActorsFilter = document.getElementById('filterAllActors').value.toLowerCase();
+
+            let filteredMovies = [...movies];
+
+            if (titleFilter) {
+                filteredMovies = filteredMovies.filter(movie => 
+                    movie.title.toLowerCase().includes(titleFilter)
+                );
+            }
+
+            if (yearFilter) {
+                filteredMovies = filteredMovies.filter(movie => 
+                    movie.releaseYear.toString().includes(yearFilter)
+                );
+            }
+
+            if (actorFilter) {
+                filteredMovies = filteredMovies.filter(movie => 
+                    movie.actors && movie.actors.some(actor => 
+                        actor.name.toLowerCase().includes(actorFilter)
+                    )
+                );
+            }
+
+            if (allActorsFilter) {
+                const requiredActors = allActorsFilter.split(',').map(name => name.trim().toLowerCase());
+                filteredMovies = filteredMovies.filter(movie => 
+                    movie.actors && requiredActors.every(requiredActor =>
+                        movie.actors.some(actor => 
+                            actor.name.toLowerCase().includes(requiredActor)
+                        )
+                    )
+                );
+            }
+
+            displayMovies(filteredMovies);
+        }
+
+        function clearFilters() {
+            document.getElementById('filterTitle').value = '';
+            document.getElementById('filterYear').value = '';
+            document.getElementById('filterActor').value = '';
+            document.getElementById('filterAllActors').value = '';
+            displayMovies(movies);
+        }
+
+        function populateMovieSelects() {
+            const select = document.getElementById('assignMovie');
+            select.innerHTML = '<option value="">Choose a movie...</option>' +
+                movies.map(movie => `<option value="${movie.id}">${movie.title} (${movie.releaseYear})</option>`).join('');
+        }
+
+        function populateActorSelects() {
+            const select = document.getElementById('assignActor');
+            const modalSelect = document.getElementById('modalActorSelect');
+            const options = '<option value="">Choose an actor...</option>' +
+                actors.map(actor => `<option value="${actor.id}">${actor.name} (${actor.birthYear})</option>`).join('');
+            
+            select.innerHTML = options;
+            modalSelect.innerHTML = options;
+        }
+
+        function openActorModal(movieId, movieTitle) {
+            currentMovieId = movieId;
+            document.getElementById('modalMovieTitle').textContent = movieTitle;
+            document.getElementById('actorModal').style.display = 'block';
+            updateModalActorList();
+        }
+
+        function closeActorModal() {
+            document.getElementById('actorModal').style.display = 'none';
+            currentMovieId = null;
+        }
+
+        function updateModalActorList() {
+            const movie = movies.find(m => m.id === currentMovieId);
+            const container = document.getElementById('modalActorList');
+            
+            if (!movie || !movie.actors || movie.actors.length === 0) {
+                container.innerHTML = '<div class="no-actors">No actors assigned to this movie</div>';
+                return;
+            }
+
+            container.innerHTML = movie.actors.map(actor => `
+                <div class="actor-item">
+                    <span>${actor.name} (${actor.birthYear})</span>
+                    <button class="btn btn-small btn-danger" onclick="removeActorFromMovieModal(${actor.id})">
+                        Remove
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        async function addActorToMovieFromModal() {
+            const actorId = document.getElementById('modalActorSelect').value;
+            if (!actorId || !currentMovieId) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/v1/${currentMovieId}/actors/${actorId}`, {
+                    method: 'POST'
+                });
+
+                if (!response.ok) throw new Error('Failed to assign actor');
+                
+                showSuccess('Actor assigned successfully!');
+                loadMovies();
+                updateModalActorList();
+            } catch (error) {
+                showError('Failed to assign actor: ' + error.message);
+            }
+        }
+
+        async function removeActorFromMovieModal(actorId) {
+            if (!currentMovieId) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/v1/${currentMovieId}/actors/${actorId}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) throw new Error('Failed to remove actor');
+                
+                showSuccess('Actor removed successfully!');
+                loadMovies();
+                updateModalActorList();
+            } catch (error) {
+                showError('Failed to remove actor: ' + error.message);
+            }
+        }
+
+        async function deleteMovie(movieId) {
+            if (!confirm('Are you sure you want to delete this movie?')) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/v1/${movieId}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) throw new Error('Failed to delete movie');
+                
+                movies = movies.filter(m => m.id !== movieId);
+                displayMovies(movies);
+                updateStats();
+                populateMovieSelects();
+                showSuccess('Movie deleted successfully!');
+            } catch (error) {
+                showError('Failed to delete movie: ' + error.message);
+            }
+        }
+
+        function updateStats() {
+            const totalMovies = movies.length;
+            const totalActors = new Set(movies.flatMap(m => m.actors || []).map(a => a.id)).size;
+            const avgActorsPerMovie = totalMovies > 0 ? (movies.reduce((sum, m) => sum + (m.actors?.length || 0), 0) / totalMovies).toFixed(1) : 0;
+
+            document.getElementById('totalMovies').textContent = totalMovies;
+            document.getElementById('totalActors').textContent = totalActors;
+            document.getElementById('avgActorsPerMovie').textContent = avgActorsPerMovie;
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        function showError(message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error';
+            errorDiv.textContent = message;
+            document.querySelector('.main-content').insertBefore(errorDiv, document.querySelector('.main-content').firstChild);
+            setTimeout(() => errorDiv.remove(), 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success';
+            successDiv.textContent = message;
+            document.querySelector('.main-content').insertBefore(successDiv, document.querySelector('.main-content').firstChild);
+            setTimeout(() => successDiv.remove(), 3000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const actorModal = document.getElementById('actorModal');
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            
+            if (event.target === actorModal) {
+                closeActorModal();
+            } else if (event.target === loginModal) {
+                closeLoginModal();
+            } else if (event.target === registerModal) {
+                closeRegisterModal();
+            }
+        }
+    </script>
+</body>
+</html>
